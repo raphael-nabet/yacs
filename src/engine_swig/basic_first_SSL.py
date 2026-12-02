@@ -19,14 +19,14 @@
 #
 
 import unittest
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
+import pilot
+import SALOMERuntime
+import loader
 import os
 import datetime
-from salome.kernel import salome
+import salome
 import tempfile
-from salome.kernel import NamingService
+import NamingService
 
 class TestBasicFirstSSL(unittest.TestCase):
     def test0(self):

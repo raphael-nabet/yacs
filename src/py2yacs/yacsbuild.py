@@ -30,11 +30,11 @@ if __name__ == '__main__':
                       help="File of containers.",
                       default=None)
   args = parser.parse_args()
-  from salome.yacs import yacsdecorator
+  import yacsdecorator
   yacsdecorator.activateYacsMode()
   if not args.containers is None :
     yacsdecorator.loadContainers(args.containers)
-  from salome.yacs import yacstools
+  import yacstools
   fn = yacstools.getFunction(args.path, args.mainbloc)
   fn()
   yacsdecorator.export(args.yacsfile)

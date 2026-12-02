@@ -19,9 +19,9 @@
 #
 
 import unittest
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
+import pilot
+import SALOMERuntime
+import loader
 
 
 SALOMERuntime.RuntimeSALOME.setRuntime()

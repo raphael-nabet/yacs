@@ -257,7 +257,7 @@ void RuntimeSALOME::loadModulCatalog()
 {
   AutoGIL agil;
   const char * SCRIPT = "from salome_kernel import list_of_catalogs_regarding_environement\n"
-"from salome.kernel import KernelModuleCatalog\n"
+"import KernelModuleCatalog\n"
 "KernelModuleCatalog.myModuleCatalog( list_of_catalogs_regarding_environement() )\n";
   PyRun_SimpleString(SCRIPT);
 }
@@ -387,7 +387,7 @@ void RuntimeSALOME::init(long flags, int argc, char* argv[])
                            "orb = CORBA.ORB_init([], CORBA.ORB_ID)\n"
                            "#print(sys.getrefcount(orb))\n"
                            "try:\n"
-                           "  from salome.kernel import SALOME_CMOD\n"
+                           "  import SALOME\n"
                            "except:\n"
                            "  pass\n"
                            "\n",
@@ -548,7 +548,7 @@ std::vector< std::pair<std::string,int> > RuntimeSALOME::getCatalogOfComputeNode
       ret.push_back(std::pair<std::string,int>(resource_name, nb_cores));
     }
   }
-  catch(SALOME_CMOD::SALOME_Exception& e)
+  catch(SALOME::SALOME_Exception& e)
   {
     std::string message;
     message=e.details.text.in();

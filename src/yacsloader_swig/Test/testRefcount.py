@@ -19,8 +19,8 @@
 #
 
 import unittest
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
+import pilot
+import SALOMERuntime
 
 class TestContainerRef(unittest.TestCase):
   def setUp(self):

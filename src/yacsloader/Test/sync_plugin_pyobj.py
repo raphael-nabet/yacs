@@ -17,7 +17,7 @@
 # See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 #
 
-from salome.yacs import SALOMERuntime
+import SALOMERuntime
 import pickle
 
 class myalgosync(SALOMERuntime.OptimizerAlgSync):

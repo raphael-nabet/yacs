@@ -18,19 +18,19 @@
 #
 
 import sys
-from salome.kernel import YACS_ORB__POA
-from salome.kernel import YACS_ORB
-from salome.kernel import SALOME_ComponentPy
-from salome.kernel import SALOME_DriverPy
+import YACS_ORB__POA
+import YACS_ORB
+import SALOME_ComponentPy
+import SALOME_DriverPy
 
 import threading
 import tempfile
 import os
 
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
-from salome.yacs import salomeloader
-from salome.yacs import pilot
+import SALOMERuntime
+import loader
+import salomeloader
+import pilot
 import traceback
 
 class proc_i(YACS_ORB__POA.ProcExec):

@@ -16,7 +16,7 @@
 #
 # See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 #
-from salome.yacs import SALOMERuntime
+import SALOMERuntime
 
 class myalgosync(SALOMERuntime.OptimizerAlgSync):
   def __init__(self):

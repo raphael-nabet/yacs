@@ -18,7 +18,7 @@
 //
 // Author : InckA
 
-%module(moduleimport="from salome.yacs import _PMML") PMML
+%module PMML
 
 %include std_vector.i
 %include std_string.i

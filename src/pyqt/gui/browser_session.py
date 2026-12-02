@@ -21,7 +21,7 @@ import sys
 from qt import *
 from . import browser
 from . import sessions
-from salome.yacs import pilot
+import pilot
 
 class Browser(browser.Browser):
   def init(self):

@@ -18,7 +18,7 @@
 #
 
 import sys
-from salome.yacs import pilot
+import pilot
 from . import Item
 from qt import *
 from qtcanvas import *
