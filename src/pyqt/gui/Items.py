@@ -18,8 +18,8 @@
 #
 
 import sys
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
+import pilot
+import SALOMERuntime
 from . import Item
 from . import adapt
 from qt import *

@@ -19,15 +19,16 @@
 #
 
 import sys
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
-from salome.kernel import salome
-from salome.yacs import loader
-from salome.kernel import pylauncher
+import pilot
+import SALOMERuntime
+import salome
+import loader
 import unittest
 import tempfile
 import os
-from salome.kernel.SALOME_PyNode import UnProxyObjectSimple
+import pylauncher
+from SALOME_PyNode import UnProxyObjectSimple
+
 from pathlib import Path
 
 class TestEdit(unittest.TestCase):

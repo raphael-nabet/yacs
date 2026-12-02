@@ -32,9 +32,9 @@ sys.path.insert(0,"@CMAKE_SOURCE_DIR@/src/engine_swig")
 sys.path.insert(0,"@CMAKE_SOURCE_DIR@/src/runtime_swig")
 
 import unittest
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
-from salome.yacs import salomeloader
+import pilot
+import SALOMERuntime
+import salomeloader
 
 class TestSalomeLoader(unittest.TestCase):
   def setUp(self):

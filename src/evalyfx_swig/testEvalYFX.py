@@ -66,8 +66,8 @@ class TestEvalYFX(unittest.TestCase):
         pass
 
     def __buildScheme(self,fname):
-        from salome.yacs import SALOMERuntime
-        from salome.yacs import loader
+        import SALOMERuntime
+        import loader
         SALOMERuntime.RuntimeSALOME.setRuntime()
         r=SALOMERuntime.getSALOMERuntime()
         p=r.createProc("run")

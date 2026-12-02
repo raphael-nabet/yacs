@@ -22,9 +22,9 @@ import time
 import unittest
 import threading
 
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
-from salome.yacs import pilot
+import SALOMERuntime
+import loader
+import pilot
 
 import os
 import tempfile

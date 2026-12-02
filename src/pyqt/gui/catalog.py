@@ -20,7 +20,7 @@
 from qt import *
 from . import browser_session
 from . import browser_catalog
-from salome.yacs import pilot
+import pilot
 
 class CatalogTool(QMainWindow):
   """

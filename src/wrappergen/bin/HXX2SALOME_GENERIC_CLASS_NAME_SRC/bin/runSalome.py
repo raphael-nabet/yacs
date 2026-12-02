@@ -305,8 +305,8 @@ import orbmodule
 #
 
 def startGUI():
-    from salome.kernel import SALOME_CMOD
-    session=clt.waitNS("/Kernel/Session",SALOME_CMOD.Session)
+    import SALOME
+    session=clt.waitNS("/Kernel/Session",SALOME.Session)
 
     #
     # Activation du GUI de Session Server
@@ -357,7 +357,7 @@ def startSalome():
     #
     # Attente de la disponibilit?? du Catalog Server dans le Naming Service
     #
-    from salome.kernel import SALOME_ModuleCatalog
+    import SALOME_ModuleCatalog
     clt.waitNS("/Kernel/ModulCatalog",SALOME_ModuleCatalog.ModuleCatalog)
 
     #
@@ -385,8 +385,8 @@ def startSalome():
     #
     # Attente de la disponibilit?? du Session Server dans le Naming Service
     #
-    from salome.kernel import SALOME_CMOD
-    session=clt.waitNS("/Kernel/Session",SALOME_CMOD.Session)
+    import SALOME
+    session=clt.waitNS("/Kernel/Session",SALOME.Session)
 
     #
     # Lancement containers

@@ -21,9 +21,9 @@
 #
 import sys
 import glob
-from salome.yacs import SALOMERuntime
-from salome.yacs import pilot
-from salome.yacs import salomeloader
+import SALOMERuntime
+import pilot
+import salomeloader
 from gui import Item
 from gui import Items
 from gui import adapt

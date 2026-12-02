@@ -24,10 +24,10 @@ import threading
 import tempfile
 import os
 
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
-from salome.yacs import pilot
-from salome.kernel import salome
+import SALOMERuntime
+import loader
+import pilot
+import salome
 
 class TestResume(unittest.TestCase):
 

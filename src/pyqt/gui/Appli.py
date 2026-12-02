@@ -29,7 +29,7 @@ from . import Items
 from . import adapt
 from . import Item
 from . import logview
-from salome.yacs import pilot
+import pilot
 import threading
 import time
 from . import CONNECTOR
@@ -287,9 +287,9 @@ class Appli(QMainWindow):
     self.help.insertItem('About &Qt',self.aboutQt)
 
   def initYACS(self):
-    from salome.yacs import pilot
-    from salome.yacs import loader
-    from salome.yacs import salomeloader
+    import pilot
+    import loader
+    import salomeloader
     self.runtime= pilot.getRuntime()
     self.loader = loader.YACSLoader()
     self.executor = pilot.ExecutorSwig()

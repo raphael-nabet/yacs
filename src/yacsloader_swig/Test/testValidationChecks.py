@@ -22,8 +22,8 @@
 import unittest
 import os
 import sys
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
+import pilot
+import SALOMERuntime
 
 class TestValidationChecks(unittest.TestCase):
   def test_foreach_links(self):

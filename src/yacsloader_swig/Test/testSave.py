@@ -24,9 +24,9 @@ import threading
 import tempfile
 import os
 
-from salome.yacs import SALOMERuntime
-from salome.yacs import loader
-from salome.yacs import pilot
+import SALOMERuntime
+import loader
+import pilot
 
 class TestSave(unittest.TestCase):
 
@@ -100,7 +100,7 @@ class TestSave(unittest.TestCase):
             pass
 
 if __name__ == '__main__':
-  from salome.kernel import salome
+  import salome
   import NamingService
   import os
   import subprocess

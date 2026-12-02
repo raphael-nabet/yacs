@@ -32,9 +32,9 @@ except ImportError:
 
 #from sets import Set
 Set=set
-from salome.yacs import graph
-from salome.yacs import pilot
-from salome.yacs import SALOMERuntime
+import graph
+import pilot
+import SALOMERuntime
 
 class UnknownKind(Exception):pass
 

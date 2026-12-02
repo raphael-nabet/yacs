@@ -27,37 +27,20 @@ echo ${TESTDIR}
 
 # this find should work both for make test and for salome test
 mkdir -p ${TESTDIR}/lib/salome
-#LIBTEST=`find .. -name libTestComponentLocal.so | head -n 1`
-LIBTEST=$BASEDIR/../lib/libTestComponentLocal.so
+LIBTEST=`find .. -name libTestComponentLocal.so | head -n 1`
 cp $LIBTEST ${TESTDIR}/lib/salome
 
 export TESTCOMPONENT_ROOT_DIR=${TESTDIR}
 
 cp xmlrun.sh ${TESTDIR}
-( cd ${TESTDIR} && ln -s $BASEDIR/TestRuntime )
-( cd ${TESTDIR} && ln -s $BASEDIR/runtimeTestEchoSrv )
-LIBDIR=$BASEDIR/../lib
+cp TestRuntime ${TESTDIR}
+cp runtimeTestEchoSrv ${TESTDIR}
+LIBDIR=$BASEDIR/../../test/lib
 cd ${TESTDIR}
-# ---------------------------------------------------------------------
-# Here we overwrite LD_LIBRARY_PATH to include only LIBDIR.
-# All required shared libraries are loaded via the RUNPATH of the binaries
-# Modifying LD_LIBRARY_PATH could interfere with Python/pip environments.
-# See EDF33869
-# [bos49045] : Addition of $PYTHONHOME/lib because TestRuntime executable spawn child python process.
-# python dyn library must be aligned with python in PATH for non native configurations.
-# ---------------------------------------------------------------------
-OLD_LD_LIBRARY_PATH=$LD_LIBRARY_PATH
-# First test without original LD_LIBRARY_PATH
-LD_LIBRARY_PATH=$PYTHONHOME/lib:$LIBDIR ./TestRuntime
-ret=$?
-# If failure, test with original LD_LIBRARY_PATH
-if [ $ret != 0 ]; then
-    LD_LIBRARY_PATH=$OLD_LD_LIBRARY_PATH ./TestRuntime
-    ret=$?
-fi
+LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$LIBDIR ./TestRuntime
 ret=$?
 echo $ret
 cd -
 
-cat ${TESTDIR}/UnitTestsResult
+cat /tmp/${USER}/UnitTestsResult
 exit $ret

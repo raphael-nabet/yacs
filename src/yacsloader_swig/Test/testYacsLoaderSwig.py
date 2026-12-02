@@ -18,8 +18,8 @@
 # See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 #
 
-from salome.kernel import salome
-from salome.kernel import NamingService
+import salome
+import NamingService
 import os
 import sys
 import subprocess

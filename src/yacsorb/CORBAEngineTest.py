@@ -19,10 +19,10 @@
 
 import time
 
-from salome.kernel import salome
+import salome
 salome.salome_init()
 
-from salome.kernel import YACS_ORB
+import YACS_ORB
 comp = salome.lcc.FindOrLoadComponent( "YACSContainer","YACS" )
 yacsgen = comp._narrow(YACS_ORB.YACS_Gen)
 
