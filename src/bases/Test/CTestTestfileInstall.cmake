@@ -30,4 +30,16 @@ IF(NOT WIN32)
                                     LABELS "${COMPONENT_NAME}"
                                     ENVIRONMENT "LD_LIBRARY_PATH=${YACS_TEST_LIB}:$ENV{LD_LIBRARY_PATH}"
                       )
+  IF(APPLE)
+    # macOS: dyld ignores LD_LIBRARY_PATH (dyld3/dyld4, dlopen() included),
+    # only DYLD_LIBRARY_PATH is read. Absolute path, so that it does not
+    # depend on the working directory of the test.
+    SET(_dyld_path "${CMAKE_CURRENT_LIST_DIR}/${YACS_TEST_LIB}")
+    IF(NOT "$ENV{DYLD_LIBRARY_PATH}" STREQUAL "")
+      SET(_dyld_path "${_dyld_path}:$ENV{DYLD_LIBRARY_PATH}")
+    ENDIF()
+    SET_TESTS_PROPERTIES(${TEST_NAME} PROPERTIES
+                                      ENVIRONMENT "DYLD_LIBRARY_PATH=${_dyld_path}"
+                        )
+  ENDIF()
 ENDIF()

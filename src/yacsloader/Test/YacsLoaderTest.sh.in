@@ -18,6 +18,12 @@
 # See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 #
 
+if [ "`uname -s`" = "Darwin" ]; then
+  # macOS: BSD sed needs an argument after -i ('' = no backup file),
+  # otherwise the expression is taken as the backup suffix
+  sed() { if [ "$1" = "-i" ]; then shift; command sed -i '' "$@"; else command sed "$@"; fi; }
+fi
+
 if test -f @CMAKE_CURRENT_BINARY_DIR@/config_appli.xml; then
   if test -n "${GEOM_ROOT_DIR}" && test -d ${GEOM_ROOT_DIR}; then
     sed -i s%\"GEOM_ROOT_DIR\"%\"${GEOM_ROOT_DIR}\"% @CMAKE_CURRENT_BINARY_DIR@/config_appli.xml

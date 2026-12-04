@@ -40,10 +40,20 @@ export PYTHONPATH=@CMAKE_CURRENT_SOURCE_DIR@:$PYTHONPATH
 # --- launch unit tests
 
 export ROOT_SAMPLES=@CMAKE_SOURCE_DIR@/src/yacsloader/samples
+if [ "`uname -s`" = "Darwin" ]; then
+  # macOS: BSD mktemp has no --suffix option (the X's must end the template)
+  export TESTCOMPONENT_ROOT_DIR=$(mktemp -d -t yacstest)
+else
 export TESTCOMPONENT_ROOT_DIR=$(mktemp -d  --suffix=.yacstest)
+fi
 
 mkdir -p ${TESTCOMPONENT_ROOT_DIR}/lib/salome
+if [ "`uname -s`" = "Darwin" ]; then
+  # macOS: CppContainer loads lib<Comp>Local.dylib
+  LIBTEST=`find ../.. -name libTestComponentLocal.dylib | head -n 1`
+else
 LIBTEST=`find ../.. -name libTestComponentLocal.so | head -n 1`
+fi
 cp $LIBTEST ${TESTCOMPONENT_ROOT_DIR}/lib/salome
 
 ./TestYacsLoader
