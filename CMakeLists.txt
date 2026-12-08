@@ -243,6 +243,16 @@ ELSE(SALOME_YACS_USE_KERNEL)
   SET(SALOME_INSTALL_DOC share/doc/salome CACHE PATH "Install path: SALOME documentation")
 ENDIF(SALOME_YACS_USE_KERNEL)
 
+IF(APPLE)
+  # SalomeKERNELConfig.cmake defines SALOME_INSTALL_CMAKE_LOCAL as a normal
+  # variable (adm_local/cmake_files). With policy CMP0126 OLD, SET(... CACHE)
+  # only removes it when the cache entry is created, i.e. at the first
+  # configure. On a re-configure of an existing build directory the normal
+  # variable wins and SalomeYACSConfig.cmake is installed in
+  # adm_local/cmake_files instead of adm/cmake. Always use the cache value.
+  UNSET(SALOME_INSTALL_CMAKE_LOCAL)
+ENDIF(APPLE)
+
 # Specific to YACS:
 SET(SALOME_YACS_INSTALL_RES_DATA "${SALOME_INSTALL_RES}/yacs" CACHE PATH 
   "Install path: SALOME YACS specific data")
